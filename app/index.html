@@ -6,28 +6,87 @@
   <meta name="robots" content="noindex">
   <title>Fewer nasty surprises: show the real approval odds and the score cost before anyone applies</title>
   <style>
-    :root { --page: #f0f2f5; --panel: #fff; --text: #1c1e21; --text-2: #65676b; --line: #e4e6eb; --blue: #0866ff; }
+    :root {
+      --page: #f3f3f1; --panel: #fff; --text: #1d1f22; --text-2: #5c6066; --line: #dcdcd8;
+      --accent: #1f5fbf; --accent-text: #fff;
+      --green: #1e7a46; --green-bg: #e5f3ea; --amber: #8a5a00; --amber-bg: #fdf1d8; --red: #b3261e; --red-bg: #fbe7e5;
+      --scrim: rgba(20, 22, 25, .45);
+    }
     * { box-sizing: border-box; }
-    body { font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; color: var(--text); background: var(--page); }
-    header, main, footer { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    body { font: 15px/1.45 "Avenir Next", "Segoe UI", Roboto, sans-serif; margin: 0; color: var(--text); background: var(--page); }
+    header, main, footer { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
     header { display: flex; align-items: center; gap: 12px; padding-top: 24px; }
-    h1 { font-size: 22px; margin: 0; flex: 1; }
-    .panel { background: var(--panel); border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,.12); padding: 20px; margin: 16px 0; }
-    .btn { border: 0; border-radius: 6px; padding: 8px 12px; font: 600 14px system-ui, sans-serif; background: var(--line); cursor: pointer; }
-    .btn-blue { background: var(--blue); color: #fff; }
-    footer { color: var(--text-2); font-size: 13px; padding-bottom: 32px; }
-    dialog { border: 0; border-radius: 10px; padding: 24px; width: min(440px, calc(100vw - 32px)); max-width: none; box-sizing: border-box; box-shadow: 0 8px 30px rgba(0,0,0,.2); }
+    h1 { font-size: 21px; margin: 0; flex: 1; line-height: 1.25; }
+    h2 { font-size: 15px; margin: 0 0 12px; }
+    main { display: grid; grid-template-columns: 380px 1fr; gap: 24px; align-items: start; margin-top: 20px; }
+    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 18px; }
+    .panel + .panel { margin-top: 16px; }
+    .btn { border: 1px solid var(--line); border-radius: 6px; padding: 9px 14px; font: 600 14px/1.2 inherit; font-family: inherit;
+           background: var(--panel); color: var(--text); cursor: pointer; min-height: 40px; }
+    .btn-accent { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+    .btn-wide { width: 100%; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    footer { color: var(--text-2); font-size: 13px; padding: 24px 20px 32px; }
+
+    /* The phone mock */
+    .phone { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; min-height: 560px; overflow: hidden; }
+    .bar { display: flex; align-items: center; gap: 8px; padding: 14px 16px; border-bottom: 1px solid var(--line); font-weight: 600; }
+    .bar button { border: 0; background: none; font: inherit; color: var(--accent); cursor: pointer; padding: 4px; }
+    .screen { padding: 16px; display: grid; gap: 14px; }
+    .lender { font-size: 19px; font-weight: 700; margin: 0; }
+    .muted { color: var(--text-2); font-size: 13px; }
+    .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tag { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 3px 9px; border-radius: 4px; background: var(--page); }
+    .tag-green { background: var(--green-bg); color: var(--green); }
+    .tag-amber { background: var(--amber-bg); color: var(--amber); }
+    .tag-red { background: var(--red-bg); color: var(--red); }
+    dl.facts { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 14px; }
+    dl.facts dt { color: var(--text-2); } dl.facts dd { margin: 0; }
+    .scrim { position: absolute; inset: 0; background: var(--scrim); }
+    .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--panel); border-radius: 14px 14px 0 0;
+             padding: 18px 16px 16px; display: grid; gap: 12px; transition: transform .2s ease-out; }
+    .sheet h3 { margin: 0; font-size: 17px; }
+    .sheet ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+    .sheet li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; font-size: 14px; }
+    .icon { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+    .done { text-align: center; padding: 40px 16px; display: grid; gap: 10px; justify-items: center; }
+    .offer-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; width: 100%; text-align: left;
+                 border: 1px solid var(--line); border-radius: 8px; padding: 12px; background: var(--panel); font: inherit; color: inherit; cursor: pointer; }
+
+    /* Controls */
+    .field { display: grid; gap: 4px; margin-bottom: 12px; }
+    label, legend { font-size: 13px; font-weight: 600; }
+    select { font: inherit; padding: 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--text); min-height: 40px; }
+    fieldset { border: 0; padding: 0; margin: 0 0 12px; }
+    .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin-top: 4px; }
+    .seg input { position: absolute; opacity: 0; }
+    .seg label { padding: 8px 14px; cursor: pointer; font-weight: 500; }
+    .seg input:checked + label { background: var(--text); color: var(--panel); }
+    .seg input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: -2px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+    input[type=range] { width: 100%; accent-color: var(--text); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 4px; }
+    .stat { border-top: 1px solid var(--line); padding-top: 10px; }
+    .stat b { display: block; font-size: 22px; font-variant-numeric: tabular-nums; }
+    .meter { height: 8px; background: var(--page); border-radius: 4px; position: relative; margin-top: 6px; }
+    .meter span { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 4px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+    th, td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--line); }
+    th { color: var(--text-2); font-weight: 600; font-size: 13px; }
+    td.num, th.num { text-align: right; }
+
+    dialog { border: 0; border-radius: 10px; padding: 24px; width: min(440px, calc(100vw - 32px)); max-width: none; box-shadow: 0 8px 30px rgba(0,0,0,.2); }
+    dialog::backdrop { background: var(--scrim); }
     dialog dt { font-weight: 600; margin-top: 10px; } dialog dd { margin: 2px 0 0; color: var(--text-2); }
-    :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+    @media (max-width: 820px) { main { grid-template-columns: 1fr; } .phone { min-height: 440px; } }
+    @media (max-width: 420px) { .stats { grid-template-columns: 1fr; } .grid2 { grid-template-columns: 1fr; } h1 { font-size: 18px; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
   <script>
-    // Live site only (*.vercel.app): the data comes from /api/data and usage goes to PostHog. Locally and in
-    // ./check.sh the same numbers come from data.json and nothing is tracked.
     const live = location.hostname.endsWith(".vercel.app");
-    // loadData() → {fetched_at, views: {name: rows}}. Data projects show fetched_at as "Data last updated".
     window.loadData = () => (live ? fetch("/api/data").then((r) => (r.ok ? r.json() : Promise.reject())) : Promise.reject())
       .catch(() => fetch("data.json").then((r) => r.json()));
-    // track("step_done", {step: "..."}): events are screen_viewed, step_done and feature_used.
     window.track = () => {};
     if (live && "phc_tyJh4sL4Merm9C9ewi76XCGo4HarQcCXthbJfKyQY4tc".startsWith("phc_")) {
       const s = document.createElement("script");
@@ -44,32 +103,176 @@
 </head>
 <body>
   <header>
-    <h1>Fewer nasty surprises: show the real approval odds and the score cost before anyone applies</h1>
+    <h1>Show the real approval odds and the score cost before anyone applies</h1>
     <button class="btn" id="about">About</button>
   </header>
   <main>
-    <section class="panel" id="app">
-      <!-- The prototype: one screen, real inputs that recompute results from the data in this folder. -->
-    </section>
+    <div>
+      <div class="phone" id="phone" aria-live="polite"></div>
+    </div>
+    <div>
+      <section class="panel" aria-labelledby="h-applicant">
+        <h2 id="h-applicant">Applicant</h2>
+        <fieldset>
+          <legend>Apply flow</legend>
+          <div class="seg">
+            <input type="radio" name="mode" id="m-today" value="today"><label for="m-today">Today</label>
+            <input type="radio" name="mode" id="m-new" value="new" checked><label for="m-new">With disclosure</label>
+          </div>
+        </fieldset>
+        <div class="grid2">
+          <div class="field"><label for="partner">Offer</label><select id="partner"></select></div>
+          <div class="field"><label for="score">Credit score</label>
+            <select id="score">
+              <option>New to credit</option><option>Below 650</option><option selected>650-699</option><option>700-749</option><option>750+</option>
+            </select></div>
+          <div class="field"><label for="cards">Existing cards</label>
+            <select id="cards"><option value="0">None</option><option value="1">1</option><option value="2" selected>2</option><option value="3+">3 or more</option></select></div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="h-month">
+        <h2 id="h-month">One month at 21 lakh enquiries</h2>
+        <div class="grid2">
+          <div class="field"><label for="sb-poor">Poor-grade applicants who step back: <span id="sb-poor-v"></span></label>
+            <input type="range" id="sb-poor" min="0" max="60" step="5"></div>
+          <div class="field"><label for="sb-fair">Fair-grade applicants who step back: <span id="sb-fair-v"></span></label>
+            <input type="range" id="sb-fair" min="0" max="60" step="5"></div>
+          <div class="field"><label for="redirect">Of those, take a better-fit offer: <span id="redirect-v"></span></label>
+            <input type="range" id="redirect" min="0" max="100" step="5"></div>
+        </div>
+        <div class="stats">
+          <div class="stat"><span class="muted">Approval rate of applications</span><b id="s-rate"></b><div class="meter" aria-hidden="true"><span id="s-meter"></span></div></div>
+          <div class="stat"><span class="muted">Application volume</span><b id="s-vol"></b><span id="s-guard" class="tag"></span></div>
+          <div class="stat"><span class="muted">Rejected hard enquiries avoided</span><b id="s-avoid"></b><span class="muted">per month, estimated</span></div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="h-grades">
+        <h2 id="h-grades">What each grade really means</h2>
+        <table>
+          <thead><tr><th>Grade</th><th class="num">Approved</th><th>Sheet says</th></tr></thead>
+          <tbody id="grades"></tbody>
+        </table>
+      </section>
+    </div>
   </main>
-  <footer>Independent prototype built for Paisabazaar by Aditya Gupta. Not affiliated with Paisabazaar. Synthetic data.</footer>
+  <footer>Independent prototype built for Paisabazaar by Aditya Gupta. Not affiliated with Paisabazaar. Synthetic data: lenders are placeholders and every rate comes from the synthetic sample.</footer>
 
   <dialog id="intro" aria-labelledby="intro-title">
     <h2 id="intro-title" style="margin:0 0 4px;font-size:18px">Fewer nasty surprises: show the real approval odds and the score cost before anyone applies</h2>
     <dl id="intro-body"></dl>
-    <form method="dialog" style="margin-top:16px"><button class="btn btn-blue">Try it</button></form>
+    <form method="dialog" style="margin-top:16px"><button class="btn btn-accent">Try it</button></form>
   </dialog>
   <script>
-    // Intro dialog from project.json (copied next to this page by check.sh); shown once per browser.
     const intro = document.getElementById("intro");
     fetch("project.json").then((r) => r.json()).then(({ intro: i }) => {
       const rows = [["The problem", i.problem], ["Evidence", i.evidence], ["What this does", i.solution], ["Try first", i.tryFirst]];
-      document.getElementById("intro-body").innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd></dd>`).join("");
+      document.getElementById("intro-body").innerHTML = rows.map(([k]) => `<dt>${k}</dt><dd></dd>`).join("");
       document.querySelectorAll("#intro-body dd").forEach((dd, n) => (dd.textContent = rows[n][1]));
       if (!localStorage.getItem("introSeen")) { intro.showModal(); localStorage.setItem("introSeen", "1"); }
     }).catch(() => {});
     document.getElementById("about").onclick = () => intro.showModal();
+  </script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const pct = (x) => `${(x * 100).toFixed(1)}%`;
+    const GRADES = ["Excellent", "Good", "Fair", "Poor"];
+    const tone = { Excellent: "tag-green", Good: "tag-green", Fair: "tag-amber", Poor: "tag-red" };
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    let C, screen = "detail";
 
+    // Same wording rule as analysis.py: banded, never a precise percentage.
+    const wording = (r) => { const n = Math.round(r * 10); return n < 1 ? "fewer than 1 in 10 similar applicants were approved" : n >= 10 ? "almost all similar applicants were approved" : `about ${n} in 10 similar applicants were approved`; };
+    const mode = () => document.querySelector("input[name=mode]:checked").value;
+    const cell = (partner) => C.cells.find((c) => c.partner === partner && c.score === $("score").value && c.cards === ($("score").value === "New to credit" ? "0" : $("cards").value));
+
+    function render() {
+      const c = cell($("partner").value), p = $("phone");
+      const tags = `<div class="tags"><span class="tag">Pre-approved</span><span class="tag ${tone[c.grade]}">Chance of approval: ${c.grade}</span></div>`;
+      if (screen === "detail" || screen === "sheet") {
+        p.innerHTML = `<div class="bar">Offer details</div>
+          <div class="screen">
+            <div><p class="lender">${esc(c.partner)}</p><span class="muted">Personal loan</span></div>
+            ${tags}
+            <dl class="facts"><dt>Product</dt><dd>Personal loan</dd><dt>Your score</dt><dd>${esc(c.score.replace("-", "–"))}</dd><dt>Existing cards</dt><dd>${c.cards === "3+" ? "3 or more" : c.cards === "0" ? "None" : c.cards}</dd></dl>
+            <button class="btn btn-accent btn-wide" id="apply">Apply now</button>
+          </div>
+          ${screen === "sheet" ? `<div class="scrim" id="scrim"></div>
+          <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+            <h3 id="sheet-title">Before you apply to ${esc(c.partner)}</h3>
+            <ul>
+              <li><span class="icon ${tone[c.grade]}">${c.grade[0]}</span><span><b>${c.grade}</b>: ${wording(c.rate)} by this lender.</span></li>
+              <li><span class="icon tag-amber">!</span><span>Applying places a hard enquiry on your credit report, visible to other lenders.</span></li>
+              <li><span class="icon tag">?</span><span>${esc(c.reason)}.</span></li>
+            </ul>
+            <button class="btn btn-accent btn-wide" id="anyway">Apply anyway</button>
+            <button class="btn btn-wide" id="better">See offers that fit better</button>
+          </div>` : ""}`;
+        $("apply").onclick = () => {
+          track("step_done", { step: "apply_tapped", mode: mode() });
+          screen = mode() === "new" ? "sheet" : "submitted";
+          if (screen === "sheet") track("step_done", { step: "sheet_shown", grade: c.grade });
+          render();
+          (screen === "sheet" ? $("anyway") : $("restart")).focus();
+        };
+        if (screen === "sheet") {
+          $("anyway").onclick = () => { track("step_done", { step: "apply_anyway", grade: c.grade }); screen = "submitted"; render(); $("restart").focus(); };
+          $("better").onclick = () => { track("step_done", { step: "see_better", grade: c.grade }); screen = "better"; render(); $("back").focus(); };
+          $("scrim").onclick = () => { screen = "detail"; render(); };
+        }
+      } else if (screen === "submitted") {
+        p.innerHTML = `<div class="bar">Application</div><div class="done">
+          <span class="icon tag-green" style="width:40px;height:40px;font-size:18px">&#10003;</span>
+          <b>Application sent to ${esc(c.partner)}</b>
+          <span class="muted">A hard enquiry now shows on your credit report.</span>
+          <span class="tag ${c.rate >= 0.5 ? "tag-green" : "tag-amber"}">Outcome for similar applicants: ${wording(c.rate)}</span>
+          <button class="btn" id="restart">Back to the offer</button></div>`;
+        $("restart").onclick = () => { screen = "detail"; render(); $("apply").focus(); };
+      } else {
+        const rows = C.partners.map(cell).filter((o) => o.partner !== c.partner && o.rate > c.rate).sort((a, b) => b.rate - a.rate);
+        p.innerHTML = `<div class="bar"><button id="back" aria-label="Back to the offer">&larr;</button>Offers that fit better</div>
+          <div class="screen">${rows.length ? rows.map((o) => `<button class="offer-row" data-p="${esc(o.partner)}">
+            <b>${esc(o.partner)}</b><span class="tag ${tone[o.grade]}">${o.grade}</span>
+            <span class="muted" style="grid-column:1/-1">Personal loan: ${wording(o.rate)}</span></button>`).join("")
+            : `<p>No personal-loan offer here fits your profile better than ${esc(c.partner)}. Offers will appear when your score band or number of cards changes.</p>`}</div>`;
+        $("back").onclick = () => { screen = "detail"; render(); };
+        p.querySelectorAll(".offer-row").forEach((b) => (b.onclick = () => { $("partner").value = b.dataset.p; screen = "detail"; track("feature_used", { feature: "better_offer_opened" }); render(); }));
+      }
+      $("cards").disabled = $("score").value === "New to credit";
+    }
+
+    // Same expected-value replay as analysis.py replay().
+    function month() {
+      const sb = { Excellent: 0, Good: C.step_back.Good, Fair: +$("sb-fair").value / 100, Poor: +$("sb-poor").value / 100 }, red = +$("redirect").value / 100;
+      const rate = Object.fromEntries(C.grades.map((g) => [g.grade, g.approval_rate]));
+      let n0 = 0, a0 = 0, n1 = 0, a1 = 0;
+      for (const g of C.grades) {
+        const n = g.applications, r = g.approval_rate, s = sb[g.grade], up = rate[GRADES[Math.max(GRADES.indexOf(g.grade) - 1, 0)]];
+        n0 += n; a0 += n * r; n1 += n * (1 - s) + n * s * red; a1 += n * (1 - s) * r + n * s * red * up;
+      }
+      const vol = n1 / n0 - 1, ok = vol >= -0.05;
+      const avoided = (1 - (n1 - a1) / (n0 - a0)) * (1 - a0 / n0) * 2100000;
+      $("sb-poor-v").textContent = `${$("sb-poor").value}%`; $("sb-fair-v").textContent = `${$("sb-fair").value}%`; $("redirect-v").textContent = `${$("redirect").value}%`;
+      $("s-rate").textContent = `${pct(a0 / n0)} → ${pct(a1 / n1)}`;
+      $("s-meter").style.cssText = `width:${(a1 / n1) * 100}%;background:var(--green)`;
+      $("s-vol").textContent = `${vol >= 0 ? "+" : ""}${pct(vol)}`;
+      $("s-guard").className = `tag ${ok ? "tag-green" : "tag-red"}`;
+      $("s-guard").textContent = ok ? "Within the 5% guardrail" : "Past the 5% guardrail";
+      $("s-avoid").textContent = Math.round(avoided).toLocaleString("en-IN");
+    }
+
+    fetch("calibration.json").then((r) => r.json()).then((data) => {
+      C = data;
+      $("partner").innerHTML = C.partners.map((p) => `<option>${p}</option>`).join("");
+      $("grades").innerHTML = C.grades.map((g) => `<tr><td><span class="tag ${tone[g.grade]}">${g.grade}</span></td><td class="num">${pct(g.approval_rate)}</td><td>${wording(g.approval_rate)}</td></tr>`).join("");
+      $("sb-poor").value = C.step_back.Poor * 100; $("sb-fair").value = C.step_back.Fair * 100; $("redirect").value = C.redirect * 100;
+      ["partner", "score", "cards"].forEach((id) => ($(id).onchange = () => { screen = "detail"; track("feature_used", { feature: "profile_changed" }); render(); }));
+      document.querySelectorAll("input[name=mode]").forEach((r) => (r.onchange = () => { screen = "detail"; track("feature_used", { feature: "mode_" + r.value }); render(); }));
+      ["sb-poor", "sb-fair", "redirect"].forEach((id) => ($(id).oninput = () => { month(); }));
+      ["sb-poor", "sb-fair", "redirect"].forEach((id) => ($(id).onchange = () => track("feature_used", { feature: "assumption_changed" })));
+      render(); month();
+    });
   </script>
 </body>
 </html>

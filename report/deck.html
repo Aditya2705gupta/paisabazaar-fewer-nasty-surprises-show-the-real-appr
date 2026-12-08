@@ -6,38 +6,220 @@
   <style>
     /* Product deck: 16:9 landscape slides, one point per slide. check.sh prints it to report/report.pdf. */
     @page { size: 13.333in 7.5in; margin: 0; }
+    :root { --text: #1d1f22; --text-2: #5c6066; --line: #dcdcd8; --page: #f3f3f1; --accent: #1f5fbf;
+            --green: #1e7a46; --green-bg: #e5f3ea; --amber: #8a5a00; --amber-bg: #fdf1d8; --red: #b3261e; --red-bg: #fbe7e5; }
     * { box-sizing: border-box; }
-    body { margin: 0; font: 20px/1.4 Helvetica, Arial, sans-serif; color: #1c1e21; }
+    body { margin: 0; font: 20px/1.4 "Avenir Next", Helvetica, Arial, sans-serif; color: var(--text); }
     section { width: 13.333in; height: 7.5in; padding: 0.7in 0.8in; page-break-after: always; overflow: hidden;
               display: flex; flex-direction: column; gap: 0.25in; }
     section:last-child { page-break-after: auto; }
     h1 { font-size: 40px; margin: 0; line-height: 1.15; }
-    h2 { font-size: 30px; margin: 0; line-height: 1.2; }   /* the slide's point, as a full sentence */
-    .sub { color: #65676b; font-size: 18px; }
-    .cols { display: flex; gap: 0.5in; flex: 1; min-height: 0; }
+    h2 { font-size: 30px; margin: 0; line-height: 1.2; }
+    .sub { color: var(--text-2); font-size: 18px; margin: 0; }
+    .cols { display: flex; gap: 0.5in; flex: 1; min-height: 0; align-items: flex-start; }
     .cols > * { flex: 1; min-width: 0; }
-    img { max-width: 100%; max-height: 4.6in; object-fit: contain; border: 1px solid #e4e6eb; border-radius: 8px; }
-    blockquote { margin: 0; padding-left: 16px; border-left: 3px solid #0866ff; color: #444; }
-    table { border-collapse: collapse; font-size: 17px; }
-    th, td { border-bottom: 1px solid #e4e6eb; padding: 6px 12px; text-align: left; }
-    footer { margin-top: auto; font-size: 13px; color: #65676b; }
+    blockquote { margin: 0 0 22px; padding-left: 16px; border-left: 3px solid var(--line); color: #333; font-size: 22px; }
+    blockquote cite { display: block; font-style: normal; color: var(--text-2); font-size: 15px; margin-top: 6px; }
+    table { border-collapse: collapse; font-size: 19px; font-variant-numeric: tabular-nums; }
+    th, td { border-bottom: 1px solid var(--line); padding: 8px 14px; text-align: left; }
+    th { color: var(--text-2); font-size: 16px; }
+    td.num, th.num { text-align: right; }
+    footer { margin-top: auto; font-size: 13px; color: var(--text-2); }
+    ul { margin: 0; padding-left: 22px; } li { margin-bottom: 10px; }
+    .big { font-size: 64px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+    .tag { display: inline-block; font-size: 15px; padding: 3px 10px; border-radius: 4px; background: var(--page); }
+    .g { background: var(--green-bg); color: var(--green); } .a { background: var(--amber-bg); color: var(--amber); } .r { background: var(--red-bg); color: var(--red); }
+    /* bar chart */
+    .bars { display: grid; gap: 18px; }
+    .bar { display: grid; grid-template-columns: 2.6in 1fr 0.9in; align-items: center; gap: 14px; font-size: 19px; }
+    .bar i { display: block; height: 30px; background: var(--text); }
+    .bar b { font-variant-numeric: tabular-nums; }
+    /* journey */
+    .flow { display: flex; gap: 10px; align-items: stretch; margin-top: 0.3in; }
+    .step { flex: 1; border: 1px solid var(--line); border-radius: 8px; padding: 14px; font-size: 17px; position: relative; }
+    .step b { display: block; font-size: 14px; color: var(--text-2); margin-bottom: 4px; }
+    .step.hurt { border-color: var(--red); background: var(--red-bg); }
+    .why { display: grid; gap: 10px; }
+    .why div { border-left: 3px solid var(--line); padding: 4px 0 4px 14px; font-size: 19px; }
+    .why div:last-child { border-color: var(--red); }
+    .why small { display: block; color: var(--text-2); font-size: 15px; }
+    /* phone mocks */
+    .phone { width: 3.3in; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; font-size: 14px; position: relative; height: 5in; background: #fff; }
+    .phone .topbar { padding: 10px 14px; border-bottom: 1px solid var(--line); font-weight: 600; }
+    .phone .body { padding: 14px; display: grid; gap: 10px; }
+    .phone .btn { border-radius: 6px; padding: 9px; text-align: center; font-weight: 600; border: 1px solid var(--line); }
+    .phone .btn.p { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .phone .scrim { position: absolute; inset: 0; background: rgba(20,22,25,.45); }
+    .phone .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 14px 14px 0 0; padding: 14px; display: grid; gap: 9px; }
+    .phone .sheet p { margin: 0; }
+    .mocks { display: flex; gap: 0.6in; align-items: flex-start; }
+    .mocks figure { margin: 0; } .mocks figcaption { font-size: 16px; color: var(--text-2); margin-top: 8px; }
+    .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4in; }
+    .kpis div { border-top: 2px solid var(--text); padding-top: 12px; }
+    .kpis span { display: block; color: var(--text-2); font-size: 17px; margin-top: 6px; }
   </style>
 </head>
 <body>
-  <!-- 10–12 slides. Headline = the point. Few words, one real screen or one chart per slide. -->
   <section>
     <h1>Fewer nasty surprises: show the real approval odds and the score cost before anyone applies</h1>
-    <p class="sub">An independent product case study on Paisabazaar by Aditya Gupta, NSUT.</p>
-    <footer>Not affiliated with or endorsed by Paisabazaar.</footer>
+    <p class="sub">An independent product case study on Paisabazaar by Aditya Gupta, B.Tech, NSUT. December 2026.</p>
+    <p class="sub">All rates come from a synthetic sample of 40,000 applications shaped to public facts. They are illustrative, not the company's numbers.</p>
+    <footer>Not affiliated with or endorsed by Paisabazaar. Lenders are shown as Partner A–H placeholders.</footer>
   </section>
-  <section><h2>REPLACE: the problem, in one sentence</h2></section>
-  <section><h2>REPLACE: who feels it</h2><!-- 2–3 real review quotes from RESEARCH.md, with sources --></section>
-  <section><h2>REPLACE: where it happens in the journey</h2><!-- real screens from report/screens/ --></section>
-  <section><h2>REPLACE: the root cause</h2><!-- the why chain, with evidence --></section>
-  <section><h2>REPLACE: the fix</h2><!-- one feature to add, change or remove; before and after --></section>
-  <section><h2>REPLACE: try the prototype</h2><!-- screenshot + live link --></section>
-  <section><h2>REPLACE: how we know it worked</h2><!-- success metric, guardrail, A/B plan, sizing from the code --></section>
-  <section><h2>REPLACE: risks and trade-offs</h2></section>
-  <section><h2>REPLACE: what I'd do next</h2><!-- and how I used AI, and how I checked it --></section>
+
+  <section>
+    <h2>In my sample, 4 in 10 applications tagged "pre-approved" end in a rejection, and each one leaves a hard enquiry</h2>
+    <div class="bars" style="margin-top:0.4in">
+      <div class="bar"><span>Tagged pre-approved</span><i style="width:42.8%"></i><b>42.8% rejected</b></div>
+      <div class="bar"><span>Not tagged</span><i style="width:76.1%"></i><b>76.1% rejected</b></div>
+    </div>
+    <p class="sub">23,946 tagged and 16,054 untagged applications (query <code>preapproved_label_vs_outcome</code>). Every row is a submitted application, so every rejection is a wasted hard enquiry.</p>
+    <footer>Synthetic data. The share tagged "pre-approved" is my assumption: every Excellent and Good offer, and 60% of Fair ones.</footer>
+  </section>
+
+  <section>
+    <h2>Borrowers who trusted the "pre-approved" label say it cost them their score</h2>
+    <div style="margin-top:0.3in">
+      <blockquote>"His pre-approved credit card mostly gets rejected from banks and increases the number of hard queries on credit beuro"
+        <cite>Google Play review, Apr 2026</cite></blockquote>
+      <blockquote>A hard enquiry and a 9-point CIBIL drop after only viewing an offer's details
+        <cite>Google Play review, Mar 2026 (paraphrased in Muse's research)</cite></blockquote>
+      <blockquote>"Pre-approved offers rejected by banks, with hard enquiries hurting the credit score" is the second of five complaint themes
+        <cite>Muse's review analysis: Google Play extracts, AppStanding, Qrates</cite></blockquote>
+    </div>
+    <footer>Source: play.google.com/store/apps/details?id=com.paisabazaar. Reviewer names removed.</footer>
+  </section>
+
+  <section>
+    <h2>The surprise lands after the tap that cannot be undone</h2>
+    <div class="flow">
+      <div class="step"><b>1</b>Checks free credit score</div>
+      <div class="step"><b>2</b>Sees offers ranked by Chance of Approval, tagged "pre-approved"</div>
+      <div class="step"><b>3</b>Opens offer details</div>
+      <div class="step hurt"><b>4</b>Taps Apply. Hard enquiry placed. Odds and cost never shown</div>
+      <div class="step hurt"><b>5</b>Lender rejects. Score dips, enquiry stays visible to other lenders</div>
+    </div>
+    <p class="sub">Journey from the app listing and reviews in RESEARCH.md. No phone walk-through was done for this project, so this is a diagram, not screenshots.</p>
+    <footer>Sources: Google Play app listing and reviews; Business Standard on the Chance of Approval launch.</footer>
+  </section>
+
+  <section>
+    <h2>Root cause: the grade word is shown, but not what it means or what applying costs</h2>
+    <div class="cols">
+      <div class="why">
+        <div>Borrowers get rejected after a "pre-approved" tag<small>42.8% of tagged applications rejected</small></div>
+        <div>They apply to offers with low real odds<small>Fair and Poor grades carry 69.2% of all rejected enquiries</small></div>
+        <div>"Good" sounds likely, but means about a coin flip<small>Good is approved 52.1% of the time; Fair 37.5%</small></div>
+        <div>Nothing before Apply says a rejection still costs a hard enquiry</div>
+      </div>
+      <table>
+        <thead><tr><th>Grade</th><th class="num">Applications</th><th class="num">Approved</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag g">Excellent</span></td><td class="num">10,851</td><td class="num">70.6%</td></tr>
+          <tr><td><span class="tag g">Good</span></td><td class="num">7,776</td><td class="num">52.1%</td></tr>
+          <tr><td><span class="tag a">Fair</span></td><td class="num">8,855</td><td class="num">37.5%</td></tr>
+          <tr><td><span class="tag r">Poor</span></td><td class="num">12,518</td><td class="num">20.0%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <footer>Queries <code>approval_by_grade</code> and <code>rejected_enquiries_by_grade</code>, synthetic data.</footer>
+  </section>
+
+  <section>
+    <h2>The fix: one sheet between Apply and the application</h2>
+    <div class="mocks">
+      <figure><div class="phone"><div class="topbar">Application</div>
+        <div class="body" style="text-align:center;padding-top:1.2in"><b>Application sent to Partner A</b><span>A hard enquiry now shows on your credit report.</span></div></div>
+        <figcaption>Today: Apply goes straight to the lender</figcaption></figure>
+      <figure><div class="phone"><div class="topbar">Offer details</div>
+        <div class="body"><b style="font-size:17px">Partner A</b><span>Personal loan</span><span><span class="tag">Pre-approved</span> <span class="tag a">Chance of approval: Fair</span></span></div>
+        <div class="scrim"></div>
+        <div class="sheet"><b style="font-size:16px">Before you apply to Partner A</b>
+          <p><b>Fair</b>: about 3 in 10 similar applicants were approved by this lender.</p>
+          <p>Applying places a hard enquiry on your credit report, visible to other lenders.</p>
+          <p>A credit score of 650–699: this lender approves it less often than its average applicant.</p>
+          <div class="btn p">Apply anyway</div><div class="btn">See offers that fit better</div></div></div>
+        <figcaption>With disclosure: odds in words, the cost, the top reason</figcaption></figure>
+      <div style="flex:1;font-size:19px">
+        <ul>
+          <li>The band comes from the model's grade, the wording from what really happened: "about N in 10", never a precise percentage</li>
+          <li>The top reason is whichever of score band or existing cards this lender approves least often</li>
+          <li>"See offers that fit better" lists the lenders with better odds for the same profile</li>
+        </ul>
+      </div>
+    </div>
+    <footer>Example profile: score 650–699, 2 existing cards, Partner A (synthetic cell of applications, approved 30.6%).</footer>
+  </section>
+
+  <section>
+    <h2>The prototype lets a PM change the applicant and the assumptions and see the sheet and the month recompute</h2>
+    <div class="cols">
+      <ul>
+        <li><b>Applicant:</b> pick the offer (Partner A–C), credit score band and existing cards. The grade, wording and top reason update</li>
+        <li><b>Today / With disclosure:</b> the same Apply tap, before and after</li>
+        <li><b>One month at 21 lakh enquiries:</b> sliders for who steps back and who takes a better offer; approval rate, volume against the 5% guardrail and enquiries avoided update</li>
+        <li>Every rate is read from <code>calibration.json</code>, which <code>analysis.py</code> writes from the SQL results</li>
+      </ul>
+      <div>
+        <p class="sub">Try first: tap Apply now, then change the credit score to Below 650 and tap Apply now again. The sheet moves from Fair to Poor and the odds drop to about 1 in 10.</p>
+        <p class="sub" style="margin-top:16px">Live prototype: link in the README.</p>
+      </div>
+    </div>
+    <footer>Static HTML and JavaScript, no build step. Events tracked on the live site: apply_tapped, sheet_shown, apply_anyway, see_better.</footer>
+  </section>
+
+  <section>
+    <h2>In a replay of the month, approval rate rises 2.6 points, but volume falls 6.8%: past the guardrail</h2>
+    <div class="kpis" style="margin-top:0.3in">
+      <div><div class="big">43.8% → 46.4%</div><span>approval rate of submitted applications</span></div>
+      <div><div class="big" style="color:var(--red)">−6.8%</div><span>application volume (guardrail: no worse than −5%)</span></div>
+      <div><div class="big">1.3 lakh</div><span>fewer rejected hard enquiries a month, estimated at 21 lakh enquiries</span></div>
+    </div>
+    <p class="sub">Assumed: 5% of Good, 15% of Fair and 30% of Poor applicants step back; half of them apply to an offer one grade better. Volume stays inside the guardrail only if at least 64% of those who step back take a better offer (then −4.9% volume, 46.3% approval rate). So "See offers that fit better" is the part that must work.</p>
+    <footer><code>analysis.py replay()</code>. The step-back shares are my assumptions; the A/B test replaces them with real ones. Treats every enquiry as an application with a hard enquiry.</footer>
+  </section>
+
+  <section>
+    <h2>The A/B test: 50/50 on three personal-loan partners for 4 weeks</h2>
+    <table style="margin-top:0.2in">
+      <tr><th>Variant</th><td>Disclosure sheet on Apply, personal-loan offers from Partners A–C</td></tr>
+      <tr><th>Primary metric</th><td>Approval rate of submitted applications (baseline 44.7% on these partners)</td></tr>
+      <tr><th>Guardrail</th><td>Total applications per user, including better-fit offers, no worse than −5%</td></tr>
+      <tr><th>Sample</th><td>6,190 applicants per arm to detect +2.6 points (alpha 0.05, power 0.8): under a week at ~21,000 a week</td></tr>
+      <tr><th>Duration</th><td>4 weeks anyway, to cover a full month's salary cycle and let novelty wear off</td></tr>
+      <tr><th>Decision rule</th><td>Ship if approval rate is up and significant and volume is within −5%. If volume breaks, improve the better-fit list and rerun</td></tr>
+    </table>
+    <footer>Traffic assumes the 3 partners get 3/70 of 21 lakh monthly enquiries. <code>analysis.py users_per_arm()</code>.</footer>
+  </section>
+
+  <section>
+    <h2>The trade-off: some low-fit borrowers will not apply, which costs volume now for trust later</h2>
+    <div class="cols">
+      <ul>
+        <li><b>Volume and commission:</b> fewer applications means fewer chances at a disbursal. The guardrail and the better-fit route limit this</li>
+        <li><b>Partner reaction:</b> a lender shown with "about 2 in 10" may push back. The same honest wording for every lender keeps it fair</li>
+        <li><b>Thin data:</b> a lender and profile seen fewer than 30 times falls back to the grade's overall rate, so one odd week does not set the wording</li>
+        <li><b>Wording drift:</b> real approval rates move with lender policy. Recompute the bands monthly</li>
+      </ul>
+    </div>
+    <footer>The thin-data fallback and the guardrail check are tested in <code>tests/test_analysis.py</code>.</footer>
+  </section>
+
+  <section>
+    <h2>Next: run the test, then extend to cards and other lenders</h2>
+    <div class="cols">
+      <ul>
+        <li>Replace the synthetic sample with real outcomes by grade and recompute the wording</li>
+        <li>Run the 4-week A/B on Partners A–C; read step-back and better-offer rates from the events</li>
+        <li>Add credit cards, the product in the first review quote</li>
+        <li>The same sheet fits any lender or marketplace that shows an approval chance</li>
+      </ul>
+      <div style="font-size:18px">
+        <b>How I used AI</b>
+        <p style="margin:8px 0 0">Claude wrote the generator, the SQL, the analysis and the prototype. I checked each rate against a direct pandas count, and the prototype's month replay against <code>replay()</code>. One correction: the first sizing assumed three partners get 3/8 of all traffic, which made the test look like it needed a few hours; I changed it to 3/70.</p>
+      </div>
+    </div>
+    <footer>Code, data and queries: see the README.</footer>
+  </section>
 </body>
 </html>

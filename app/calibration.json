@@ -1,0 +1,523 @@
+{
+ "grades": [
+  {
+   "grade": "Excellent",
+   "applications": 10851,
+   "approval_rate": 0.706,
+   "share": 0.271,
+   "wording": "about 7 in 10 similar applicants were approved"
+  },
+  {
+   "grade": "Good",
+   "applications": 7776,
+   "approval_rate": 0.521,
+   "share": 0.194,
+   "wording": "about 5 in 10 similar applicants were approved"
+  },
+  {
+   "grade": "Fair",
+   "applications": 8855,
+   "approval_rate": 0.375,
+   "share": 0.221,
+   "wording": "about 4 in 10 similar applicants were approved"
+  },
+  {
+   "grade": "Poor",
+   "applications": 12518,
+   "approval_rate": 0.2,
+   "share": 0.313,
+   "wording": "about 2 in 10 similar applicants were approved"
+  }
+ ],
+ "preapproved_rejection_rate": 0.428,
+ "fair_poor_share_of_rejections": 0.6923213888270643,
+ "monthly_rejected_enquiries": 1179000,
+ "monthly_rejections_avoided": 130000,
+ "replay": {
+  "rate_today": 0.43840817499999996,
+  "rate_with": 0.46350595115497567,
+  "volume_change": -0.06840562500000014,
+  "guardrail_ok": false,
+  "rejections_avoided_share": 0.11003897158759424
+ },
+ "step_back": {
+  "Excellent": 0.0,
+  "Good": 0.05,
+  "Fair": 0.15,
+  "Poor": 0.3
+ },
+ "redirect": 0.5,
+ "breakeven_redirect": 0.64,
+ "ab": {
+  "baseline": 0.447,
+  "users_per_arm": 6190,
+  "weekly_first_release": 21000,
+  "weeks_needed": 0.59
+ },
+ "partners": [
+  "Partner A",
+  "Partner B",
+  "Partner C"
+ ],
+ "cells": [
+  {
+   "partner": "Partner A",
+   "score": "New to credit",
+   "cards": "0",
+   "rate": 0.368,
+   "grade": "Fair",
+   "source": "cell",
+   "reason": "No credit history yet: this lender approves it less often than its average applicant"
+  },
+  {
+   "partner": "Partner A",
+   "score": "Below 650",
+   "cards": "0",
+   "rate": 0.216,
+   "grade": "Poor",
+   "source": "cell",
+   "reason": "A credit score below 650: this lender approves it less often than its average applicant"
+  },
+  {
+   "partner": "Partner A",
+   "score": "Below 650",
+   "cards": "1",
+   "rate": 0.194,
+   "grade": "Poor",
+   "source": "cell",
+   "reason": "A credit score below 650: this lender approves it less often than its average applicant"
+  },
+  {
+   "partner": "Partner A",
+   "score": "Below 650",
+   "cards": "2",
+   "rate": 0.122,
+   "grade": "Poor",
+   "source": "cell",
+   "reason": "A credit score below 650: this lender approves it less often than its average applicant"
+  },
+  {
+   "partner": "Partner A",
+   "score": "Below 650",
+   "cards": "3+",
+   "rate": 0.082,
+   "grade": "Poor",
+   "source": "cell",
+   "reason": "A credit score below 650: this lender approves it less often than its average applicant"
+  },
+  {
+   "partner": "Partner A",
+   "score": "650-699",
+   "cards": "0",
+   "rate": 0.465,
+   "grade": "Fair",
+   "source": "cell",
+   "reason": "A credit score of 650\u2013699: this lender approves it less often than its average applicant"
+  },
+  {
+   "partner": "Partner A",
+   "score": "650-699",
+   "cards": "1",
+   "rate": 0.441,
+   "grade": "Good",
+   "source": "cell",
+   "reason": "A credit score of 650\u2013699: this lender approves it less often than its average applicant"
+  },
+  {
+   "partner": "Partner A",
+   "score": "650-699",
+   "cards": "2",
+   "rate": 0.306,
+   "grade": "Fair",
+   "source": "cell",
+   "reason": "A credit score of 650\u2013699: this lender approves it less often than its average applicant"
+  },
+  {
+   "partner": "Partner A",
+   "score": "650-699",
+   "cards": "3+",
+   "rate": 0.292,
+   "grade": "Poor",
+   "source": "cell",
+   "reason": "A credit score of 650\u2013699: this lender approves it less often than its average applicant"
+  },
+  {
+   "partner": "Partner A",
+   "score": "700-749",
+   "cards": "0",
+   "rate": 0.687,
+   "grade": "Excellent",
+   "source": "cell",
+   "reason": "Nothing in your profile is below what this lender usually approves"
+  },
+  {
+   "partner": "Partner A",
+   "score": "700-749",
+   "cards": "1",
+   "rate": 0.687,
+   "grade": "Excellent",
+   "source": "cell",
+   "reason": "Nothing in your profile is below what this lender usually approves"
+  },
+  {
+   "partner": "Partner A",
+   "score": "700-749",
+   "cards": "2",
+   "rate": 0.609,
+   "grade": "Excellent",
+   "source": "cell",
+   "reason": "2 existing cards: this lender approves it less often than its average applicant"
+  },
+  {
+   "partner": "Partner A",
+   "score": "700-749",
+   "cards": "3+",
+   "rate": 0.529,
+   "grade": "Fair",
+   "source": "cell",
+   "reason": "3 or more existing cards: this lender approves it less often than its average applicant"
+  },
+  {
+   "partner": "Partner A",
+   "score": "750+",
+   "cards": "0",
+   "rate": 0.86,
+   "grade": "Excellent",
+   "source": "cell",
+   "reason": "Nothing in your profile is below what this lender usually approves"
+  },
+  {
+   "partner": "Partner A",
+   "score": "750+",
+   "cards": "1",
+   "rate": 0.846,
+   "grade": "Excellent",
+   "source": "cell",
+   "reason": "Nothing in your profile is below what this lender usually approves"
+  },
+  {
+   "partner": "Partner A",
+   "score": "750+",
+   "cards": "2",
+   "rate": 0.812,
+   "grade": "Excellent",
+   "source": "cell",
+   "reason": "2 existing cards: this lender approves it less often than its average applicant"
+  },
+  {
+   "partner": "Partner A",
+   "score": "750+",
+   "cards": "3+",
+   "rate": 0.686,
+   "grade": "Excellent",
+   "source": "cell",
+   "reason": "3 or more existing cards: this lender approves it less often than its average applicant"
+  },
+  {
+   "partner": "Partner B",
+   "score": "New to credit",
+   "cards": "0",
+   "rate": 0.335,
+   "grade": "Fair",
+   "source": "cell",
+   "reason": "No credit history yet: this lender approves it less often than its average applicant"
+  },
+  {
+   "partner": "Partner B",
+   "score": "Below 650",
+   "cards": "0",
+   "rate": 0.153,
+   "grade": "Poor",
+   "source": "cell",
+   "reason": "A credit score below 650: this lender approves it less often than its average applicant"
+  },
+  {
+   "partner": "Partner B",
+   "score": "Below 650",
+   "cards": "1",
+   "rate": 0.159,
+   "grade": "Poor",
+   "source": "cell",
+   "reason": "A credit score below 650: this lender approves it less often than its average applicant"
+  },
+  {
+   "partner": "Partner B",
+   "score": "Below 650",
+   "cards": "2",
+   "rate": 0.14,
+   "grade": "Poor",
+   "source": "cell",
+   "reason": "A credit score below 650: this lender approves it less often than its average applicant"
+  },
+  {
+   "partner": "Partner B",
+   "score": "Below 650",
+   "cards": "3+",
+   "rate": 0.072,
+   "grade": "Poor",
+   "source": "cell",
+   "reason": "A credit score below 650: this lender approves it less often than its average applicant"
+  },
+  {
+   "partner": "Partner B",
+   "score": "650-699",
+   "cards": "0",
+   "rate": 0.345,
+   "grade": "Fair",
+   "source": "cell",
+   "reason": "A credit score of 650\u2013699: this lender approves it less often than its average applicant"
+  },
+  {
+   "partner": "Partner B",
+   "score": "650-699",
+   "cards": "1",
+   "rate": 0.382,
+   "grade": "Fair",
+   "source": "cell",
+   "reason": "A credit score of 650\u2013699: this lender approves it less often than its average applicant"
+  },
+  {
+   "partner": "Partner B",
+   "score": "650-699",
+   "cards": "2",
+   "rate": 0.329,
+   "grade": "Poor",
+   "source": "cell",
+   "reason": "A credit score of 650\u2013699: this lender approves it less often than its average applicant"
+  },
+  {
+   "partner": "Partner B",
+   "score": "650-699",
+   "cards": "3+",
+   "rate": 0.223,
+   "grade": "Poor",
+   "source": "cell",
+   "reason": "A credit score of 650\u2013699: this lender approves it less often than its average applicant"
+  },
+  {
+   "partner": "Partner B",
+   "score": "700-749",
+   "cards": "0",
+   "rate": 0.628,
+   "grade": "Excellent",
+   "source": "cell",
+   "reason": "0 cards: this lender approves it less often than its average applicant"
+  },
+  {
+   "partner": "Partner B",
+   "score": "700-749",
+   "cards": "1",
+   "rate": 0.667,
+   "grade": "Excellent",
+   "source": "cell",
+   "reason": "Nothing in your profile is below what this lender usually approves"
+  },
+  {
+   "partner": "Partner B",
+   "score": "700-749",
+   "cards": "2",
+   "rate": 0.547,
+   "grade": "Excellent",
+   "source": "cell",
+   "reason": "Nothing in your profile is below what this lender usually approves"
+  },
+  {
+   "partner": "Partner B",
+   "score": "700-749",
+   "cards": "3+",
+   "rate": 0.426,
+   "grade": "Fair",
+   "source": "cell",
+   "reason": "3 or more existing cards: this lender approves it less often than its average applicant"
+  },
+  {
+   "partner": "Partner B",
+   "score": "750+",
+   "cards": "0",
+   "rate": 0.789,
+   "grade": "Excellent",
+   "source": "cell",
+   "reason": "0 cards: this lender approves it less often than its average applicant"
+  },
+  {
+   "partner": "Partner B",
+   "score": "750+",
+   "cards": "1",
+   "rate": 0.798,
+   "grade": "Excellent",
+   "source": "cell",
+   "reason": "Nothing in your profile is below what this lender usually approves"
+  },
+  {
+   "partner": "Partner B",
+   "score": "750+",
+   "cards": "2",
+   "rate": 0.781,
+   "grade": "Excellent",
+   "source": "cell",
+   "reason": "Nothing in your profile is below what this lender usually approves"
+  },
+  {
+   "partner": "Partner B",
+   "score": "750+",
+   "cards": "3+",
+   "rate": 0.62,
+   "grade": "Excellent",
+   "source": "cell",
+   "reason": "3 or more existing cards: this lender approves it less often than its average applicant"
+  },
+  {
+   "partner": "Partner C",
+   "score": "New to credit",
+   "cards": "0",
+   "rate": 0.248,
+   "grade": "Poor",
+   "source": "cell",
+   "reason": "No credit history yet: this lender approves it less often than its average applicant"
+  },
+  {
+   "partner": "Partner C",
+   "score": "Below 650",
+   "cards": "0",
+   "rate": 0.096,
+   "grade": "Poor",
+   "source": "cell",
+   "reason": "A credit score below 650: this lender approves it less often than its average applicant"
+  },
+  {
+   "partner": "Partner C",
+   "score": "Below 650",
+   "cards": "1",
+   "rate": 0.116,
+   "grade": "Poor",
+   "source": "cell",
+   "reason": "A credit score below 650: this lender approves it less often than its average applicant"
+  },
+  {
+   "partner": "Partner C",
+   "score": "Below 650",
+   "cards": "2",
+   "rate": 0.104,
+   "grade": "Poor",
+   "source": "cell",
+   "reason": "A credit score below 650: this lender approves it less often than its average applicant"
+  },
+  {
+   "partner": "Partner C",
+   "score": "Below 650",
+   "cards": "3+",
+   "rate": 0.037,
+   "grade": "Poor",
+   "source": "cell",
+   "reason": "A credit score below 650: this lender approves it less often than its average applicant"
+  },
+  {
+   "partner": "Partner C",
+   "score": "650-699",
+   "cards": "0",
+   "rate": 0.268,
+   "grade": "Poor",
+   "source": "cell",
+   "reason": "A credit score of 650\u2013699: this lender approves it less often than its average applicant"
+  },
+  {
+   "partner": "Partner C",
+   "score": "650-699",
+   "cards": "1",
+   "rate": 0.406,
+   "grade": "Fair",
+   "source": "cell",
+   "reason": "A credit score of 650\u2013699: this lender approves it less often than its average applicant"
+  },
+  {
+   "partner": "Partner C",
+   "score": "650-699",
+   "cards": "2",
+   "rate": 0.209,
+   "grade": "Poor",
+   "source": "cell",
+   "reason": "A credit score of 650\u2013699: this lender approves it less often than its average applicant"
+  },
+  {
+   "partner": "Partner C",
+   "score": "650-699",
+   "cards": "3+",
+   "rate": 0.118,
+   "grade": "Poor",
+   "source": "cell",
+   "reason": "3 or more existing cards: this lender approves it less often than its average applicant"
+  },
+  {
+   "partner": "Partner C",
+   "score": "700-749",
+   "cards": "0",
+   "rate": 0.451,
+   "grade": "Good",
+   "source": "cell",
+   "reason": "0 cards: this lender approves it less often than its average applicant"
+  },
+  {
+   "partner": "Partner C",
+   "score": "700-749",
+   "cards": "1",
+   "rate": 0.54,
+   "grade": "Excellent",
+   "source": "cell",
+   "reason": "Nothing in your profile is below what this lender usually approves"
+  },
+  {
+   "partner": "Partner C",
+   "score": "700-749",
+   "cards": "2",
+   "rate": 0.407,
+   "grade": "Good",
+   "source": "cell",
+   "reason": "2 existing cards: this lender approves it less often than its average applicant"
+  },
+  {
+   "partner": "Partner C",
+   "score": "700-749",
+   "cards": "3+",
+   "rate": 0.35,
+   "grade": "Fair",
+   "source": "cell",
+   "reason": "3 or more existing cards: this lender approves it less often than its average applicant"
+  },
+  {
+   "partner": "Partner C",
+   "score": "750+",
+   "cards": "0",
+   "rate": 0.753,
+   "grade": "Excellent",
+   "source": "cell",
+   "reason": "0 cards: this lender approves it less often than its average applicant"
+  },
+  {
+   "partner": "Partner C",
+   "score": "750+",
+   "cards": "1",
+   "rate": 0.757,
+   "grade": "Excellent",
+   "source": "cell",
+   "reason": "Nothing in your profile is below what this lender usually approves"
+  },
+  {
+   "partner": "Partner C",
+   "score": "750+",
+   "cards": "2",
+   "rate": 0.672,
+   "grade": "Excellent",
+   "source": "cell",
+   "reason": "2 existing cards: this lender approves it less often than its average applicant"
+  },
+  {
+   "partner": "Partner C",
+   "score": "750+",
+   "cards": "3+",
+   "rate": 0.536,
+   "grade": "Good",
+   "source": "cell",
+   "reason": "3 or more existing cards: this lender approves it less often than its average applicant"
+  }
+ ]
+}

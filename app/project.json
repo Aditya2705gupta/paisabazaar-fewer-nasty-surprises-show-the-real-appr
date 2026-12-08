@@ -1,0 +1,31 @@
+{
+  "track": "product",
+  "teardown": "none: Aditya skipped the phone walk-through (the app blocks debugging or he has no account); the journey comes from RESEARCH.md",
+  "dataSource": {
+    "kind": "synthetic",
+    "urls": [
+      "https://tradebrains.in/from-losses-to-profits-pb-fintechs-impressive-turnaround-and-future-plans/",
+      "https://www.business-standard.com/article/news-ani/paisabazaar-com-launches-india-s-first-chance-of-approval-feature-for-lending-products-118120400342_1.html",
+      "https://play.google.com/store/apps/details?id=com.paisabazaar&hl=en-IN"
+    ],
+    "why": "Applicant-level approval outcomes are private. 40,000 synthetic applications are shaped to the public ~21 lakh monthly enquiries and the four Chance of Approval grades."
+  },
+  "title": "Fewer nasty surprises: show the real approval odds and the score cost before anyone applies",
+  "summary": "Reviewers say Paisabazaar's \"pre-approved\" offers often get rejected and every try costs a hard enquiry. I built a disclosure sheet that shows the honest approval band, the hard-enquiry cost and the top reason before Apply. In a synthetic replay, approval rate of submitted applications rises from 43.8% to 46.4%.",
+  "pitch": "In my synthetic sample, 42.8% of \"pre-approved\" applications were rejected. A one-screen disclosure before Apply lifts approval rate from 43.8% to 46.4%, and holds volume within 5% if 64% of those who step back pick a better offer.",
+  "headlineMetric": "Approval rate of submitted applications 43.8% → 46.4% (synthetic replay)",
+  "skills": [
+    "SQL",
+    "Python",
+    "A/B test design",
+    "Tableau",
+    "AI prototyping",
+    "Product thinking"
+  ],
+  "intro": {
+    "problem": "Borrowers apply to \"pre-approved\" offers, get rejected, and are left with a hard enquiry on their credit report.",
+    "evidence": "Google Play reviewers say pre-approved cards mostly get rejected and add hard enquiries; in this synthetic sample 42.8% of tagged applications were rejected.",
+    "solution": "A sheet before Apply shows the honest approval band, the hard-enquiry cost and the top reason, with a route to offers that fit better.",
+    "tryFirst": "Tap Apply now, then change the credit score to Below 650 and tap Apply now again."
+  }
+}
