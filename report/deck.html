@@ -152,20 +152,14 @@
   </section>
 
   <section>
-    <h2>The prototype lets a PM change the applicant and the assumptions and see the sheet and the month recompute</h2>
+    <h2>The prototype shows the borrower's sheet on one side and the team's month replay on the other</h2>
     <div class="cols">
-      <ul>
-        <li><b>Applicant:</b> pick the offer (Partner A–C), credit score band and existing cards. The grade, wording and top reason update</li>
-        <li><b>Today / With disclosure:</b> the same Apply tap, before and after</li>
-        <li><b>One month at 21 lakh enquiries:</b> sliders for who steps back and who takes a better offer; approval rate, volume against the 5% guardrail and enquiries avoided update</li>
-        <li>Every rate is read from <code>calibration.json</code>, which <code>analysis.py</code> writes from the SQL results</li>
-      </ul>
-      <div>
-        <p class="sub">Try first: tap Apply now, then change the credit score to Below 650 and tap Apply now again. The sheet moves from Fair to Poor and the odds drop to about 1 in 10.</p>
-        <p class="sub" style="margin-top:16px">Live prototype: link in the README.</p>
-      </div>
+      <figure style="margin:0"><img src="screens/prototype-customer.png" alt="Customer view: the sheet before Apply in the phone" style="width:100%;border:1px solid var(--line);border-radius:8px">
+        <figcaption class="sub" style="font-size:15px;margin-top:6px">Customer view: tap Apply now, the sheet shows the odds, the enquiry cost and the top reason</figcaption></figure>
+      <figure style="margin:0"><img src="screens/prototype-team.png" alt="Team view: replay of one month with the sheet" style="width:100%;border:1px solid var(--line);border-radius:8px">
+        <figcaption class="sub" style="font-size:15px;margin-top:6px">Team view: change who steps back and who takes a better offer; approval rate, volume and enquiries avoided recompute</figcaption></figure>
     </div>
-    <footer>Static HTML and JavaScript, no build step. Events tracked on the live site: apply_tapped, sheet_shown, apply_anyway, see_better.</footer>
+    <footer>Static HTML and JavaScript, no build step. Every rate is read from <code>calibration.json</code>, which <code>analysis.py</code> writes from the SQL results. "Guide me" walks through it step by step. Live link in the README.</footer>
   </section>
 
   <section>

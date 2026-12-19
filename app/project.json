@@ -26,6 +26,6 @@
     "problem": "Borrowers apply to \"pre-approved\" offers, get rejected, and are left with a hard enquiry on their credit report.",
     "evidence": "Google Play reviewers say pre-approved cards mostly get rejected and add hard enquiries; in this synthetic sample 42.8% of tagged applications were rejected.",
     "solution": "A sheet before Apply shows the honest approval band, the hard-enquiry cost and the top reason, with a route to offers that fit better.",
-    "tryFirst": "Tap Apply now, then change the credit score to Below 650 and tap Apply now again."
+    "tryFirst": "Tap Apply now in the phone, then See offers that fit better, and pick the first offer. Or tap Guide me."
   }
 }

@@ -97,16 +97,21 @@ sizing, and writes `app/calibration.json` for the prototype.
 
 ## Walkthrough
 
-1. Open the prototype. The phone on the left shows an offer from Partner A for a borrower with a 650–699 score
-   and 2 cards: grade Fair.
-2. Tap **Apply now**. The sheet shows "Fair: about 3 in 10 similar applicants were approved by this lender", the
+The page opens in the customer view, with a Today / Fix flowchart on top. **Guide me** in the header walks
+through every step below; the "How to try it" box and a pulsing button always show the next tap.
+
+1. The phone shows a "pre-approved" offer from Partner C for a borrower with a 650–699 score and no existing
+   cards: grade Poor.
+2. Tap **Apply now**. The sheet shows "Poor: about 3 in 10 similar applicants were approved by this lender", the
    hard-enquiry line and the top reason (the score band).
-3. Tap **See offers that fit better**: Partner B is listed with better odds. Tap it to open its offer.
-4. Change **Credit score** to Below 650 and tap Apply now again: the grade drops to Poor, about 1 in 10.
-5. Switch **Apply flow** to Today and tap Apply now: the application goes straight through, with only a note
-   about the hard enquiry afterwards.
-6. Move the sliders under **One month at 21 lakh enquiries**: the approval rate, the volume badge (within or
-   past the 5% guardrail) and the rejected enquiries avoided recompute.
+3. Tap **See offers that fit better**: Partner A (Fair, about 5 in 10) is listed first. Tap it, then **Apply
+   now** and **Apply anyway**.
+4. Switch to **Today's app**, tap **Apply now** and then **Check status**: the application went straight to
+   the lender, was not approved, and the hard enquiry stays.
+5. Flip the switch to the **Paisabazaar team view**. Move the step-back sliders or pick a better-fit share
+   (None, 50%, 64% break-even, All): the approval rate, the volume badge (within or past the 5% guardrail) and
+   the rejected enquiries avoided recompute. At 64% the badge turns green.
+6. **Check the numbers** links each figure to its SQL query lines and to `data/applications.csv`.
 
 ## Tested with
 
